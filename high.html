@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Tees High School - Learn More</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f6ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #e0d5ff;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(106, 17, 203, 0.8), rgba(106, 17, 203, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #9b72e0;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(155, 114, 224, 0.4);
+        }
+        
+        .btn:hover {
+            background-color: #8a5cdb;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(155, 114, 224, 0.6);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #6a11cb;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #777;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Programs Section */
+        .programs {
+            background-color: #fff;
+        }
+        
+        .program-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .program-card {
+            background: linear-gradient(145deg, #f0ebff, #e5dcff);
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(106, 17, 203, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-card i {
+            font-size: 3rem;
+            color: #8a5cdb;
+            margin-bottom: 20px;
+        }
+        
+        .program-card h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .program-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* Curriculum Section */
+        .curriculum {
+            background-color: #f3efff;
+        }
+        
+        .curriculum-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .curriculum-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .curriculum-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(106, 17, 203, 0.2);
+        }
+        
+        .curriculum-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            background-color: #e5dcff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 2rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        /* Year Levels Section */
+        .year-levels {
+            background-color: #fff;
+        }
+        
+        .year-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .year-card {
+            background: linear-gradient(145deg, #f0ebff, #e5dcff);
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 30px rgba(106, 17, 203, 0.1);
+        }
+        
+        .year-card h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .year-card h3 span {
+            background-color: #6a11cb;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .year-card ul {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+        
+        .year-card ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .year-card ul li:before {
+            content: "•";
+            color: #8a5cdb;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+        
+        /* Pathways Section */
+        .pathways {
+            background-color: #f3efff;
+        }
+        
+        .pathway-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .pathway-tab {
+            background: linear-gradient(145deg, #e5dcff, #d6caff);
+            border-radius: 10px;
+            padding: 25px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(106, 17, 203, 0.1);
+        }
+        
+        .pathway-tab h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .pathway-tab ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .pathway-tab ul li {
+            margin-bottom: 8px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #8a5cdb 0%, #6a11cb 100%);
+            color: white;
+        }
+        
+        .testimonial-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-card .author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: #fff;
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h3 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            color: #8a5cdb;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #6a11cb;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0d5ff;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #8a5cdb;
+            outline: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #6a11cb;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #e0d5ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: white;
+            color: #6a11cb;
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #e0d5ff;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Amazing Tees High School</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="amazing.html">Home</a></li>
+                       
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Preparing Tomorrow's Leaders Today</h2>
+            <p>At Amazing Tees High School, we provide an exceptional education for Years 7 through 12, fostering academic excellence, character development, and future readiness.</p>
+            <a href="#" class="btn">Schedule a Campus Tour</a>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our High School Programs</h2>
+                <p>We offer comprehensive educational programs designed to challenge and inspire students</p>
+            </div>
+            <div class="program-cards">
+                <div class="program-card">
+                    <i class="fas fa-atom"></i>
+                    <h3>STEM Excellence</h3>
+                    <p>Our advanced Science, Technology, Engineering, and Mathematics program prepares students for careers in high-demand fields.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Arts & Humanities</h3>
+                    <p>We nurture creative expression and critical thinking through our comprehensive arts and humanities curriculum.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-basketball-ball"></i>
+                    <h3>Athletics</h3>
+                    <p>Our competitive sports programs promote physical fitness, teamwork, and school spirit across multiple disciplines.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="curriculum">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Academic Approach</h2>
+                <p>Rigorous academics combined with real-world application</p>
+            </div>
+            <div class="curriculum-content">
+                <div class="curriculum-text">
+                    <h3>College-Preparatory Curriculum</h3>
+                    <p>At Amazing Tees High School, we offer a challenging college-preparatory curriculum designed to prepare students for success in higher education and beyond. Our courses emphasize critical thinking, problem-solving, and effective communication.</p>
+                    <p>We provide Advanced Placement (AP) courses across all subject areas, allowing students to earn college credit while still in high school. Our dedicated faculty work closely with students to ensure they're challenged and supported.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <h4>Expert Faculty</h4>
+                            <p>85% hold advanced degrees</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-laptop-code"></i>
+                            <h4>Technology Integration</h4>
+                            <p>1:1 device program</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="curriculum-image">
+                    <img src="SEC.jpg" alt="High school students in classroom">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Year Levels Section -->
+    <section class="year-levels">
+        <div class="container">
+            <div class="section-title">
+                <h2>Year Level Overview</h2>
+                <p>Discover what each year level offers at Amazing Tees High School</p>
+            </div>
+            <div class="year-cards">
+                <div class="year-card">
+                    <h3><span>7</span> Year 7</h3>
+                    <p>Transition year focusing on building foundational skills and adapting to high school expectations.</p>
+                    <ul>
+                        <li>Core subject introduction</li>
+                        <li>Study skills development</li>
+                        <li>Exploratory elective courses</li>
+                        <li>Leadership and teamwork activities</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Year 7</a>
+                </div>
+                <div class="year-card">
+                    <h3><span>8</span> Year 8</h3>
+                    <p>Building on foundational skills with increased academic challenges and specialization opportunities.</p>
+                    <ul>
+                        <li>Advanced core curriculum</li>
+                        <li>Elective pathway selection</li>
+                        <li>Community service introduction</li>
+                        <li>STEM enrichment programs</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Year 8</a>
+                </div>
+                <div class="year-card">
+                    <h3><span>9</span> Year 9</h3>
+                    <p>Preparing for senior studies with more specialized courses and increased academic expectations.</p>
+                    <ul>
+                        <li>Subject specialization</li>
+                        <li>Career exploration</li>
+                        <li>Advanced research projects</li>
+                        <li>Leadership development</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Year 9</a>
+                </div>
+            </div>
+            <div class="year-cards" style="margin-top: 30px;">
+                <div class="year-card">
+                    <h3><span>10</span> Year 10</h3>
+                    <p>Foundation year for senior studies with focused academic pathways and credential preparation.</p>
+                    <ul>
+                        <li>Pathway specialization</li>
+                        <li>Preliminary exam preparation</li>
+                        <li>Work experience program</li>
+                        <li>University entrance guidance</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Year 10</a>
+                </div>
+                <div class="year-card">
+                    <h3><span>11</span> Year 11</h3>
+                    <p>First year of senior secondary studies with focused university and career preparation.</p>
+                    <ul>
+                        <li>Advanced subject selection</li>
+                        <li>Leadership opportunities</li>
+                        <li>Career development programs</li>
+                        <li>University entrance exam preparation</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Year 11</a>
+                </div>
+                <div class="year-card">
+                    <h3><span>12</span> Year 12</h3>
+                    <p>Capstone year focusing on academic excellence, leadership, and transition to higher education.</p>
+                    <ul>
+                        <li>University application support</li>
+                        <li>Advanced Placement courses</li>
+                        <li>Mentorship programs</li>
+                        <li>Graduation portfolio development</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Year 12</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pathways Section -->
+    <section class="pathways">
+        <div class="container">
+            <div class="section-title">
+                <h2>Academic Pathways</h2>
+                <p>Tailored educational journeys to match student interests and goals</p>
+            </div>
+            <div class="pathway-tabs">
+                <div class="pathway-tab">
+                    <h3>University Preparation</h3>
+                    <p>Our university preparation pathway is designed for students planning to pursue higher education. This rigorous academic program includes:</p>
+                    <ul>
+                        <li>Advanced Placement (AP) courses</li>
+                        <li>College application guidance</li>
+                        <li>SAT/ACT preparation</li>
+                        <li>Research and writing intensive courses</li>
+                    </ul>
+                    <a href="#" class="btn">Explore University Prep</a>
+                </div>
+                <div class="pathway-tab">
+                    <h3>STEM Focus</h3>
+                    <p>Our STEM pathway prepares students for careers in science, technology, engineering, and mathematics through:</p>
+                    <ul>
+                        <li>Advanced mathematics and science courses</li>
+                        <li>Robotics and coding programs</li>
+                        <li>Industry partnerships and internships</li>
+                        <li>Science research opportunities</li>
+                    </ul>
+                    <a href="#" class="btn">Explore STEM Pathway</a>
+                </div>
+            </div>
+            <div class="pathway-tabs" style="margin-top: 30px;">
+                <div class="pathway-tab">
+                    <h3>Arts & Humanities</h3>
+                    <p>Our arts and humanities pathway nurtures creative talent and critical thinking through:</p>
+                    <ul>
+                        <li>Advanced studio art courses</li>
+                        <li>Performing arts programs</li>
+                        <li>Literature and philosophy courses</li>
+                        <li>Creative writing workshops</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Arts Pathway</a>
+                </div>
+                <div class="pathway-tab">
+                    <h3>Vocational Education</h3>
+                    <p>Our vocational education pathway provides practical skills and career readiness through:</p>
+                    <ul>
+                        <li>Career and technical education courses</li>
+                        <li>Industry certifications</li>
+                        <li>Work-based learning</li>
+                        <li>Apprenticeship opportunities</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Vocational Pathway</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Community Says</h2>
+                <p>Hear from students, parents, and alumni about the Amazing Tees experience</p>
+            </div>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <p>"The teachers at Amazing Tees challenged me to think critically and pursue my passions. The support I received during my university applications was exceptional."</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Jessica Chen">
+                        <div>
+                            <strong>Jessica Chen</strong>
+                            <p>Alumni, Class of 2022</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The STEM program provided incredible opportunities for hands-on learning. My research project on renewable energy won regional science fair honors."</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Daniel Martinez">
+                        <div>
+                            <strong>Daniel Martinez</strong>
+                            <p>Year 12 Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"As a parent, I appreciate the communication from teachers and the clear academic pathways. My daughter has flourished both academically and socially."</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        <div>
+                            <strong>Sarah Johnson</strong>
+                            <p>Parent of Year 10 Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <p>We'd love to answer your questions about Amazing Tees High School</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Drive, Teestown, TX 75001</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> highschool@amazingtees.com</p>
+                    <p><i class="fas fa-clock"></i> Monday-Friday: 7:30am - 5:30pm</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Request Information</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Parent/Guardian Name</label>
+                            <input type="text" id="name" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year Interest</label>
+                            <select id="year">
+                                <option value="">Select year level</option>
+                                <option value="7">Year 7</option>
+                                <option value="8">Year 8</option>
+                                <option value="9">Year 9</option>
+                                <option value="10">Year 10</option>
+                                <option value="11">Year 11</option>
+                                <option value="12">Year 12</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Amazing Tees High School</h3>
+                    <p>Preparing students for success in university, career, and life.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="amazing.html">Home</a></li>
+                        
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Year Levels</h3>
+                    <ul>
+                        <li><a href="#">Years 7-9</a></li>
+                        <li><a href="#">Year 10</a></li>
+                        <li><a href="#">Year 11</a></li>
+                        <li><a href="#">Year 12</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Amazing Tees Schools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
